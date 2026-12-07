@@ -1,0 +1,60 @@
+/*
+  Estilos globais do BasketPDF: cores, fonte e o "esqueleto" das páginas.
+  light-dark(claro, escuro) escolhe a cor conforme o tema do sistema do usuário,
+  então o modo escuro vem de graça.
+*/
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#eef0f4, #14161b);
+  --panel: light-dark(#ffffff, #1e2128);
+  --ink: light-dark(#14161c, #eef0f4);
+  --mute: light-dark(#6b7280, #9aa1ad);
+  --line: light-dark(#c4c9d2, #3c414c);
+  --chip: light-dark(#e1e4ea, #272b33);
+  --net: light-dark(#a3a9b4, #69707d);
+  --orange: #f26b2a;
+  --fonte: var(--font-figtree), system-ui, sans-serif;
+}
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--fonte); overflow-x: clip; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+/* Cabeçalho e rodapé */
+.site-topo { display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  max-width: 1120px; margin: 0 auto; padding: 18px max(4vw, 16px); }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 22px; letter-spacing: -.02em; }
+.logo span { color: var(--orange); }
+.site-topo nav a { color: var(--mute); text-decoration: none; font-weight: 500; }
+.site-topo nav a:hover { color: var(--ink); }
+.site-rodape { max-width: 1120px; margin: 64px auto 0; padding: 24px max(4vw, 16px) 40px; color: var(--mute); font-size: 14px; border-top: 1px solid var(--line); }
+
+/* Conteúdo */
+.conteudo { max-width: 1120px; margin: 0 auto; padding: 8px max(4vw, 16px); }
+.estreito { max-width: 680px; margin: 0 auto; }
+.chamada { text-align: center; padding: clamp(24px, 6vw, 56px) 0 8px; }
+.chamada h1 { font-size: clamp(32px, 6vw, 52px); line-height: 1.05; margin: 0; font-weight: 800; letter-spacing: -.03em; }
+.chamada p { color: var(--mute); font-size: 18px; margin: 12px auto 0; max-width: 560px; }
+
+/* Grade de ferramentas */
+.grupo { margin-top: 40px; }
+.grupo h2 { font-size: 20px; margin: 0 0 14px; }
+.grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.ferramenta { display: flex; flex-direction: column; gap: 6px; padding: 18px; background: var(--panel); border-radius: 16px;
+  text-decoration: none; border: 2px solid transparent; transition: border-color .15s, transform .15s; }
+.ferramenta:hover { border-color: var(--orange); transform: translateY(-2px); }
+.ferramenta strong { font-size: 17px; }
+.ferramenta p { margin: 0; color: var(--mute); font-size: 14px; flex: 1; }
+
+/* Etiquetas "onde roda" e "em breve" */
+.etiquetas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.etiqueta { font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 10px; background: var(--chip); color: var(--mute); }
+.etiqueta.navegador { background: color-mix(in srgb, #1f9d55 15%, var(--panel)); color: light-dark(#17703d, #6fd39b); }
+.etiqueta.pago { background: color-mix(in srgb, var(--orange) 15%, var(--panel)); color: light-dark(#b84a14, #ffa274); }
+
+/* Página de uma ferramenta */
+.ferramenta-topo { padding-top: 24px; }
+.ferramenta-topo h1 { font-size: clamp(30px, 6vw, 42px); line-height: 1.05; margin: 0; font-weight: 800; letter-spacing: -.02em; }
+.ferramenta-topo p { color: var(--mute); margin: 8px 0 0; }
+.aviso { margin-top: 20px; padding: 14px 16px; border-radius: 14px; background: var(--panel); border-left: 4px solid var(--orange); font-size: 15px; }
+.voltar { display: inline-block; margin-top: 8px; color: var(--mute); font-size: 14px; }

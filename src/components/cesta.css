@@ -1,0 +1,70 @@
+/*
+  Estilos da cesta de upload (vieram do protótipo da tela de basquete).
+  Tudo fica dentro de .cesta para não "vazar" para o resto do site.
+  As cores (--orange, --panel...) estão definidas em globals.css.
+*/
+.cesta .topo{display:flex;justify-content:flex-end}
+.cesta .badge{display:flex;align-items:center;gap:8px;background:var(--chip);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--mute)}
+.cesta .badge b{color:var(--ink);font-size:18px;font-variant-numeric:tabular-nums}
+.cesta .badge.bump b{animation:cesta-bump .4s}
+@keyframes cesta-bump{40%{transform:scale(1.5);color:var(--orange)}}
+
+/* A "quadra": position:relative vira o sistema de coordenadas dos elementos absolute dentro dela. */
+.cesta .stage{position:relative;height:560px;margin-top:8px;z-index:0}
+.cesta .dz{position:relative;margin:0 auto;width:min(380px,88%);height:250px;border:2px dashed var(--line);border-radius:22px;
+  background:color-mix(in srgb,var(--panel) 70%,transparent);display:flex;flex-direction:column;align-items:center;
+  padding-top:30px;text-align:center;cursor:pointer;transition:border-color .2s,background .2s}
+.cesta .dz:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+.cesta .dz svg{width:30px;height:30px;stroke:var(--mute)}
+.cesta .dz strong{font-size:20px;font-weight:500;margin-top:6px}
+.cesta .dz span{font-size:14px;color:var(--mute)}
+.cesta .dz.over{border-color:var(--orange);background:color-mix(in srgb,var(--orange) 10%,var(--panel))}
+
+/* Duas camadas da cesta: .back fica atrás do cartão e .front na frente, para o arquivo "entrar" no aro. */
+.cesta .hoop{position:absolute;pointer-events:none}
+.cesta .hoop svg{position:absolute;inset:0;width:100%;height:auto;overflow:visible}
+.cesta .hoop .back{z-index:1}.cesta .hoop .front{z-index:4}
+.cesta .board{fill:var(--panel);stroke:var(--orange);stroke-width:3}
+.cesta .rim{fill:none;stroke:var(--orange);stroke-width:5;stroke-linecap:round}
+.cesta .net path{fill:none;stroke:var(--net);stroke-width:1.4}
+.cesta .net{transform-box:fill-box;transform-origin:50% 0}
+.cesta .net.swish{animation:cesta-swish .5s ease-out}
+@keyframes cesta-swish{30%{transform:scale(.9,1.15)}100%{transform:none}}
+
+.cesta .dots{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
+.cesta .dots circle{fill:var(--orange)}
+
+/* O cartão do arquivo */
+.cesta .card{position:absolute;left:0;top:0;width:92px;height:112px;z-index:3;border:0;padding:0;background:none;
+  cursor:grab;touch-action:none;will-change:transform;filter:drop-shadow(0 8px 14px rgb(0 0 0/.16))}
+.cesta .card:active{cursor:grabbing}
+.cesta .card:focus-visible{outline:3px solid var(--orange);outline-offset:6px;border-radius:8px}
+.cesta .card svg{width:100%;height:100%;display:block}
+.cesta .paper{fill:#fff}.cesta .fold{fill:#eceef2}.cesta .ln rect{fill:#e3e6eb}
+.cesta .tag{position:absolute;left:8px;top:58px;padding:2px 8px;border-radius:6px;background:var(--tc,#e5484d);
+  color:#fff;font:800 13px/1.4 var(--fonte);letter-spacing:.02em}
+.cesta .more{position:absolute;right:-10px;top:-10px;background:var(--orange);color:#fff;border-radius:999px;
+  font:700 13px/1 var(--fonte);padding:6px 8px}
+.cesta .more:empty{display:none}
+.cesta .card.pop{animation:cesta-pop .35s ease-out}
+@keyframes cesta-pop{from{opacity:0;scale:.6}}
+.cesta .plus{position:absolute;z-index:5;font-weight:800;color:var(--orange);font-size:22px;pointer-events:none;animation:cesta-up .9s ease-out forwards}
+@keyframes cesta-up{to{transform:translateY(-50px);opacity:0}}
+.cesta .hint{position:absolute;left:0;right:0;bottom:4px;text-align:center;font-size:14px;color:var(--mute);margin:0}
+
+/* Lista de enviados */
+.cesta .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:20px}
+.cesta h2{font-size:20px;margin:0}
+.cesta button.btn{font:600 15px var(--fonte);min-height:44px;padding:0 18px;border-radius:12px;border:2px solid var(--orange);
+  background:none;color:var(--ink);cursor:pointer}
+.cesta button.btn:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.cesta button.btn[hidden]{display:none}
+.cesta ul{list-style:none;margin:12px 0 0;padding:0}
+.cesta li{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--panel);border-radius:14px;margin-bottom:8px}
+.cesta li .t{flex:none;background:var(--tc);color:#fff;border-radius:6px;font-size:12px;font-weight:800;padding:2px 7px}
+.cesta li .n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cesta li .s{flex:none;color:var(--mute);font-size:14px;white-space:nowrap}
+.cesta .empty{color:var(--mute);margin-top:12px}
+
+@media(max-width:600px){.cesta .stage{height:520px}}
+@media(prefers-reduced-motion:reduce){.cesta *{animation:none!important}}
