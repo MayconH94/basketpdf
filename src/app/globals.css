@@ -71,3 +71,14 @@ a { color: inherit; }
 .acao { font: 700 16px var(--fonte); min-height: 48px; padding: 0 24px; border: 0; border-radius: 14px; background: var(--orange); color: #fff; cursor: pointer; }
 .acao:disabled { opacity: .45; cursor: default; }
 .erro { color: light-dark(#c62828, #ff8a80); margin: 12px 0 0; }
+.campo { display: flex; align-items: center; gap: 8px; margin: 12px 0; cursor: pointer; }
+.campo.coluna { flex-direction: column; align-items: stretch; gap: 6px; cursor: default; }
+.campo input[type="text"] { font: 16px var(--fonte); min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; background: none; color: var(--ink); }
+
+
+/* Campos de formulário dos painéis */
+.campo { display: flex; align-items: center; gap: 8px; margin: 14px 0; font-weight: 500; }
+.campo.coluna { flex-direction: column; align-items: stretch; gap: 6px; }
+.campo input[type="text"] { font: 16px var(--fonte); padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+.campo input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--orange); }
+.campo .dica { font-weight: 400; font-size: 14px; }
