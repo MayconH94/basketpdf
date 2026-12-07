@@ -1,3 +1,5 @@
-// Em que fase do plano o site está. Ferramentas de fases maiores aparecem como "Em breve".
-// Quando terminarmos a fase 1, mudamos este número para 1 e as ferramentas dela "acendem".
-export const FASE_ATUAL = 0;
+// Ferramentas que já funcionam. As outras aparecem como "Em breve".
+// A cada ferramenta nova que terminarmos, adicionamos o slug dela aqui.
+export const PRONTAS = new Set<string>(["juntar-pdf"]);
+
+export const estaPronta = (slug: string) => PRONTAS.has(slug);

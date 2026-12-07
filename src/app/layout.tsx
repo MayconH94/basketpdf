@@ -31,7 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main>{children}</main>
 
         <footer className="site-rodape">
-          BasketPDF é gratuito e de código aberto. Ferramentas marcadas “Roda no seu navegador” não enviam seus arquivos para lugar nenhum.
+          BasketPDF é gratuito e de código aberto. Ferramentas com o selo “Roda no seu navegador” processam tudo localmente — seus arquivos nunca saem do seu dispositivo. © 2026 Maycon.
         </footer>
       </body>
     </html>

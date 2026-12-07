@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FERRAMENTAS, ROTULO_ONDE, acharFerramenta } from "@/lib/ferramentas";
-import { FASE_ATUAL } from "@/lib/fase";
+import { estaPronta } from "@/lib/fase";
 import AreaFerramenta from "./AreaFerramenta";
 
 // Lista de páginas que o build deve gerar: uma por ferramenta (35 arquivos HTML).
@@ -23,7 +23,7 @@ export default async function PaginaFerramenta({ params }: PageProps<"/[ferramen
   const f = acharFerramenta((await params).ferramenta);
   if (!f) notFound();
 
-  const pronta = f.fase <= FASE_ATUAL;
+  const pronta = estaPronta(f.slug);
 
   return (
     <div className="conteudo estreito">
@@ -42,7 +42,7 @@ export default async function PaginaFerramenta({ params }: PageProps<"/[ferramen
         </p>
       )}
 
-      <AreaFerramenta aceita={f.aceita} varios={f.varios} />
+      <AreaFerramenta slug={f.slug} aceita={f.aceita} varios={f.varios} />
     </div>
   );
 }

@@ -58,3 +58,16 @@ a { color: inherit; }
 .ferramenta-topo p { color: var(--mute); margin: 8px 0 0; }
 .aviso { margin-top: 20px; padding: 14px 16px; border-radius: 14px; background: var(--panel); border-left: 4px solid var(--orange); font-size: 15px; }
 .voltar { display: inline-block; margin-top: 8px; color: var(--mute); font-size: 14px; }
+
+/* Painel de ação das ferramentas (fila de arquivos + botão) */
+.painel { margin-top: 24px; padding: 20px; background: var(--panel); border-radius: 18px; }
+.painel h2 { font-size: 20px; margin: 0 0 8px; }
+.dica { color: var(--mute); margin: 0; }
+.fila { margin: 8px 0 16px; padding-left: 22px; }
+.fila li { display: flex; align-items: center; gap: 6px; padding: 6px 0; }
+.fila .nome { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fila button { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--line); background: none; color: var(--ink); cursor: pointer; }
+.fila button:disabled { opacity: .35; cursor: default; }
+.acao { font: 700 16px var(--fonte); min-height: 48px; padding: 0 24px; border: 0; border-radius: 14px; background: var(--orange); color: #fff; cursor: pointer; }
+.acao:disabled { opacity: .45; cursor: default; }
+.erro { color: light-dark(#c62828, #ff8a80); margin: 12px 0 0; }

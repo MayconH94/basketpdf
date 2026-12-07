@@ -2,7 +2,7 @@
 // É um Server Component (não tem "use client"): roda só no build e vira HTML puro.
 import Link from "next/link";
 import { FERRAMENTAS, GRUPOS, ROTULO_ONDE } from "@/lib/ferramentas";
-import { FASE_ATUAL } from "@/lib/fase";
+import { estaPronta } from "@/lib/fase";
 
 export default function Inicio() {
   return (
@@ -23,7 +23,7 @@ export default function Inicio() {
                   <p>{f.descricao}</p>
                   <div className="etiquetas">
                     <span className={`etiqueta ${f.onde}`}>{ROTULO_ONDE[f.onde]}</span>
-                    {f.fase > FASE_ATUAL && <span className="etiqueta">Em breve</span>}
+                    {!estaPronta(f.slug) && <span className="etiqueta">Em breve</span>}
                   </div>
                 </Link>
               ))}
