@@ -86,3 +86,19 @@ a { color: inherit; }
 .campo input[type="text"] { font: 16px var(--fonte); padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
 .campo input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--orange); }
 .campo .dica { font-weight: 400; font-size: 14px; }
+
+/* Tema escolhido pelo usuário: data-theme no html muda o color-scheme,
+   e o light-dark() das variáveis passa a usar o lado certo. */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+.site-topo nav { display: flex; align-items: center; gap: 16px; }
+.botao-tema { width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); font-size: 18px; cursor: pointer; line-height: 1; }
+
+/* Qual ícone mostrar. Ordem: 1) padrão, 2) tema do aparelho, 3) escolha do usuário (vence por vir depois). */
+.tema-sol { display: none; }
+@media (prefers-color-scheme: dark) { .tema-sol { display: inline; } .tema-lua { display: none; } }
+:root[data-theme="light"] .tema-sol { display: none; }
+:root[data-theme="light"] .tema-lua { display: inline; }
+:root[data-theme="dark"] .tema-sol { display: inline; }
+:root[data-theme="dark"] .tema-lua { display: none; }

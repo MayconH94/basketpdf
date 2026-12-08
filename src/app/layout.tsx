@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Figtree } from "next/font/google";
 import Link from "next/link";
 import Logo from "@/components/Logo";
+import BotaoTema from "@/components/BotaoTema";
 import "./globals.css";
 
 // next/font baixa a fonte no momento do build e serve junto com o site,
@@ -15,9 +16,18 @@ export const metadata: Metadata = {
   description: "Junte, divida, comprima e converta PDFs de graça. A maioria das ferramentas roda no seu navegador: seus arquivos não saem do computador.",
 };
 
+// Script que roda no <head>, ANTES da primeira pintura da tela: se o usuário já
+// escolheu um tema (localStorage "tema"), coloca data-theme no <html> na hora.
+// Assim o site não abre claro e "pisca" para o escuro.
+const scriptTema = `(function(){try{var t=localStorage.getItem("tema");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  // suppressHydrationWarning: o script muda o data-theme do <html> antes do React chegar, e isso é esperado.
   return (
-    <html lang="pt-BR" className={figtree.variable}>
+    <html lang="pt-BR" className={figtree.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: scriptTema }} />
+      </head>
       <body>
         <header className="site-topo">
           <Link href="/" className="logo" aria-label="BasketPDF, página inicial">
@@ -25,6 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </Link>
           <nav>
             <Link href="/#ferramentas">Ferramentas</Link>
+            <BotaoTema />
           </nav>
         </header>
 
