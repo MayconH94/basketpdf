@@ -25,3 +25,9 @@ export const cadaPagina = (total: number) => Array.from({ length: total }, (_, i
 
 export const rotulo = (grupo: number[]) =>
   grupo.length === 1 ? `${grupo[0] + 1}` : `${grupo[0] + 1}-${grupo[grupo.length - 1] + 1}`;
+
+
+export function paginasDe(texto: string, total: number): number[] {
+  const todas = lerIntervalos(texto, total).flat();
+  return [...new Set(todas)].sort((a, b) => a - b);
+}

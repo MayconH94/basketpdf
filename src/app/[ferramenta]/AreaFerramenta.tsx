@@ -4,12 +4,15 @@ import { useState, type ComponentType } from "react";
 import Cesta from "@/components/Cesta";
 import Juntar from "@/components/ferramentas/Juntar";
 import Dividir from "@/components/ferramentas/Dividir";
+import { Extrair, Remover } from "@/components/ferramentas/Selecionar";
 import type { PainelProps } from "@/components/ferramentas/tipos";
 
 // Registro: qual painel cada ferramenta usa. Ferramenta nova = uma linha nova aqui.
 const PAINEIS: Record<string, ComponentType<PainelProps>> = {
   "juntar-pdf": Juntar,
   "dividir-pdf": Dividir,
+  "extrair-paginas": Extrair,
+  "remover-paginas": Remover,
 };
 
 interface Props {
