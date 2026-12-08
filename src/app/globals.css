@@ -23,8 +23,12 @@ a { color: inherit; }
 /* Cabeçalho e rodapé */
 .site-topo { display: flex; align-items: center; justify-content: space-between; gap: 16px;
   max-width: 1120px; margin: 0 auto; padding: 18px max(4vw, 16px); }
-.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 22px; letter-spacing: -.02em; }
-.logo span { color: var(--orange); }
+.logo { text-decoration: none; }
+.logo-marca { display: inline-flex; align-items: center; gap: .4em; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+.logo-texto span { color: var(--orange); }
+.logo-grande { display: flex; justify-content: center; margin-bottom: 28px; }
+/* Em telas pequenas a bola de 96px não cabe: reduzimos tudo. */
+@media (max-width: 520px) { .logo-grande .logo-marca { font-size: 40px !important; } .logo-grande svg { width: 54px; height: 54px; } }
 .site-topo nav a { color: var(--mute); text-decoration: none; font-weight: 500; }
 .site-topo nav a:hover { color: var(--ink); }
 .site-rodape { max-width: 1120px; margin: 64px auto 0; padding: 24px max(4vw, 16px) 40px; color: var(--mute); font-size: 14px; border-top: 1px solid var(--line); }

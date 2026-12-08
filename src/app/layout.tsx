@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import { Figtree } from "next/font/google";
 import Link from "next/link";
+import Logo from "@/components/Logo";
 import "./globals.css";
 
 // next/font baixa a fonte no momento do build e serve junto com o site,
@@ -20,8 +21,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <header className="site-topo">
           <Link href="/" className="logo" aria-label="BasketPDF, página inicial">
-            <Bola />
-            Basket<span>PDF</span>
+            <Logo />
           </Link>
           <nav>
             <Link href="/#ferramentas">Ferramentas</Link>
@@ -35,18 +35,5 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </footer>
       </body>
     </html>
-  );
-}
-
-// Um componente pequeno: o ícone de bola de basquete do logo, desenhado em SVG.
-function Bola() {
-  return (
-    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
-      <circle cx="16" cy="16" r="14" fill="var(--orange)" />
-      <g fill="none" stroke="#14161c" strokeWidth="1.6">
-        <circle cx="16" cy="16" r="14" />
-        <path d="M2 16h28M16 2v28M6 6c5 5 5 15 0 20M26 6c-5 5-5 15 0 20" />
-      </g>
-    </svg>
   );
 }
